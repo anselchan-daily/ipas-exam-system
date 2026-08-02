@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "category": "L11102",
+    "categoryName": "AI 治理概念",
+    "difficulty": "進階",
+    "question": "歐盟在《人工智慧法案》（EU AI Act）中採取了基於風險的監管架構。若某家企業擬開發一套用於「評估公民社會信用分數（Social Scoring）」的 AI 系統，根據該法案，這類系統主要被歸類為哪一個風險等級？",
+    "options": [
+      "不可接受的風險（Unacceptable Risk，原則上禁止使用）",
+      "高風險（High Risk，須通過嚴格的合格評定）",
+      "有限風險（Limited Risk，僅須滿足基本透明度告知義務）",
+      "最小風險（Minimal Risk，無需額外法律限制）"
+    ],
+    "answer": 0,
+    "explanation": "歐盟將社會信用評分（Social Scoring）列為 Unacceptable Risk（不可接受的風險），因其對基本人權與社會秩序構成嚴重威脅，原則上禁止在歐盟境內使用。"
+  },
+  {
+    "id": 2,
+    "category": "L11201",
+    "categoryName": "資料基本概念與來源",
+    "difficulty": "基礎",
+    "question": "在大數據與資料科學中，通常會將資料區分為結構化資料（Structured Data）與非結構化資料（Unstructured Data）。下列哪一項最常被歸類為「非結構化資料」？",
+    "options": [
+      "關聯式資料庫（SQL）中的客戶訂單明細表",
+      "醫院儲存的病人血壓與心跳數值記錄",
+      "社群媒體上使用者上傳的高畫質影片與音訊檔案",
+      "企業內部 ERP 系統中的庫存數量統計表"
+    ],
+    "answer": 2,
+    "explanation": "非結構化資料（如影片、音訊、圖片、自由格式文字）沒有預定義的資料模型或固定欄位，難以直接用傳統的二維表格（如 SQL 表格）進行處理。"
+  },
+  {
+    "id": 3,
+    "category": "L11202",
+    "categoryName": "資料整理與分析流程",
+    "difficulty": "基礎",
+    "question": "在進行機器學習模型訓練前，常需要對數值型特徵進行「特徵縮放（Feature Scaling）」或「標準化（Standardization）」。請問這樣做最主要的目的是什麼？",
+    "options": [
+      "增加資料的總筆數，解決資料量不足的問題",
+      "消除不同特徵之間因單位或數值範圍懸殊造成的偏差，加速模型收斂",
+      "自動將資料中的離群值（Outliers）全部刪除",
+      "將非結構化資料強制轉換為圖像格式"
+    ],
+    "answer": 1,
+    "explanation": "特徵標準化（如將資料轉換為均值為 0、變異數為 1）可以避免數值範圍大的特徵（如年薪）在梯度下降等最佳化演算法中主導模型，進而加速模型收斂並提升效能。"
+  },
+  {
+    "id": 4,
+    "category": "L11203",
+    "categoryName": "資料隱私與安全",
+    "difficulty": "進階",
+    "question": "為了在保護個人隱私的前提下進行大數據分析或跨機構資料合作，近年興起「聯邦學習（Federated Learning）」技術。下列關於聯邦學習的敘述，何者正確？",
+    "options": [
+      "必須將所有參與單位的原始資料集中上傳至雲端伺服器才能訓練模型",
+      "資料在傳輸過程中不需要任何加密保護",
+      "「資料不出本地，模型參數在多方之間交換」，藉此達到資料隱私保護",
+      "僅適用於傳統的單機線性迴歸模型，無法應用於深度學習"
+    ],
+    "answer": 2,
+    "explanation": "聯邦學習的核心精神是「資料不出門，模型跑動」，各參與方在本地使用自有資料訓練模型，僅將更新後的模型參數（權重）上傳並進行聚合，能有效符合資料隱私法規（如 GDPR）。"
+  },
+  {
+    "id": 5,
+    "category": "L11301",
+    "categoryName": "機器學習基本原理",
+    "difficulty": "基礎",
+    "question": "在機器學習訓練過程中，如果模型在「訓練資料集（Training Set）」上表現極佳、準確率高達 99%，但在「測試資料集（Test Set）」或驗證集上表現卻很差。這種現象在機器學習中稱為什麼？",
+    "options": [
+      "欠擬合（Underfitting）",
+      "過擬合（Overfitting）",
+      "梯度消失（Vanishing Gradient）",
+      "維度災難（Curse of Dimensionality）"
+    ],
+    "answer": 1,
+    "explanation": "過擬合（Overfitting）指模型過度學習了訓練資料中的雜訊與細節，導致失去對未見過的新資料的泛化能力（Generalization）。"
+  },
+  {
+    "id": 6,
+    "category": "L11302",
+    "categoryName": "常見的機器學習模型",
+    "difficulty": "基礎",
+    "question": "若今天企業要預測一筆網路交易是否為「詐騙交易」（結果只有「是」或「否」二元分類），在機器學習演算法中，下列哪一種模型最常被直接應用於此類分類任務？",
+    "options": [
+      "線性迴歸（Linear Regression）",
+      "K-Means 分群演算法",
+      "羅吉斯迴歸（Logistic Regression）",
+      "主成分分析（PCA）"
+    ],
+    "answer": 2,
+    "explanation": "羅吉斯迴歸（Logistic Regression）雖名字有迴歸，但它是一種廣泛應用於「二元分類（Binary Classification）」的監督式學習模型；而 K-Means 與 PCA 則屬於非監督式學習。"
+  },
+  {
+    "id": 7,
+    "category": "L11401",
+    "categoryName": "鑑別式AI與生成式AI的基本原理",
+    "difficulty": "進階",
+    "question": "關於「鑑別式 AI（Discriminative AI）」與「生成式 AI（Generative AI）」的比較，下列敘述何者最為精確？",
+    "options": [
+      "鑑別式 AI 專注於學習資料的機率分佈並創造全新內容，生成式 AI 專注於劃分決策邊界",
+      "鑑別式 AI 主要用於分類與預測（如判斷郵件是否為垃圾信），生成式 AI 主要用於創造新內容（如文字、圖像、音訊）",
+      "兩者在底層架構上完全相同，僅差在輸出的檔案大小",
+      "生成式 AI 不需要進行模型訓練，僅靠寫死規則即可運行"
+    ],
+    "answer": 1,
+    "explanation": "鑑別式 AI 著重於給定特徵 $x$ 後預測標籤 $y$（學習條件機率 $P(y|x)$）；生成式 AI 則著重於學習資料本身的聯合機率分佈 $P(x)$，藉此生成全新的、類似真實分佈的內容。"
+  },
+  {
+    "id": 8,
+    "category": "L11402",
+    "categoryName": "鑑別式AI與生成式AI的整合應用",
+    "difficulty": "進階",
+    "question": "在智慧製造或零售場域中，常將電腦視覺（Computer Vision）與大型語言模型（LLM）進行整合應用。例如：工廠透過相機即時偵測產線瑕疵（電腦視覺），並由生成式 AI 自動產出詳細的中文檢修報告與派工建議。這種應用屬於下列哪一種技術範疇？",
+    "options": [
+      "單模態監督式學習（Unimodal Supervised Learning）",
+      "多模態學習與跨領域整合應用（Multimodal & Cross-domain Application）",
+      "純粹的傳統關聯式資料庫查詢",
+      "無監督式降維處理"
+    ],
+    "answer": 1,
+    "explanation": "結合視覺影像辨識與文字生成的整合應用，正是「多模態 AI（Multimodal AI）」與跨領域整合的最佳體現，能同時處理與轉換不同型態的資料（如圖轉文、文轉圖）。"
+  },
+  {
+    "id": 9,
+    "category": "L11102",
+    "categoryName": "AI 治理概念",
+    "difficulty": "基礎",
+    "question": "我國數位發展部（MODA）近年陸續發布相關指引與手冊，推動公部門安全且負責任地導入 AI。請問在導入 AI 系統時，強調「系統運作邏輯必須能被人類理解與解釋」，這屬於 AI 治理與倫理中的哪一項核心原則？",
+    "options": [
+      "可解釋性與透明度（Explainability & Transparency）",
+      "資料絕對公開（Open Data without Control）",
+      "去中心化自治（Decentralized Autonomy）",
+      "無限擴充性（Infinite Scalability）"
+    ],
+    "answer": 0,
+    "explanation": "可解釋性與透明度（Explainability & Transparency）是負責任 AI（Responsible AI）的核心，確保 AI 決策過程不再是「黑盒子」，以便於稽核與釐清責任歸屬。"
+  },
+  {
+    "id": 10,
+    "category": "L11202",
+    "categoryName": "資料整理與分析流程",
+    "difficulty": "基礎",
+    "question": "在資料前處理（Data Preprocessing）階段，常常會面臨資料集當中某些欄位數值缺失（Missing Values）的情況。下列哪一項不是常見的處理缺失值策略？",
+    "options": [
+      "直接刪除含有缺失值的整筆資料列",
+      "使用該欄位的平均值（Mean）、中位數（Median）或眾數進行填補",
+      "利用機器學習演算法根據其他欄位特徵進行預測填補（Imputation）",
+      "將缺失值全部自動改寫為最高權重的標籤，強制影響模型結果"
+    ],
+    "answer": 3,
+    "explanation": "處理缺失值的常見方法包括刪除（Deletion）、統計值填補（Mean/Median/Mode Imputation）或預測填補。刻意將缺失值改為極端或高權重標籤會引入人為偏見，破壞資料真實性。"
+  }
+]

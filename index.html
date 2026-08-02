@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <!-- 引入 Chart.js (基於 HTML5 Canvas 的圖表庫) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPAS AI 應用規劃師模擬測驗系統</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col justify-between">
+
+    <!-- 頂部導航欄 -->
+    <header class="bg-indigo-600 text-white py-4 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold">iPAS AI 應用規劃師模擬測驗</h1>
+            <div id="timer" class="bg-red-600 px-3 py-1 rounded text-sm font-mono font-bold animate-pulse">剩餘時間：15:00</div>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="max-w-3xl w-full mx-auto p-4 my-8 bg-white rounded-xl shadow-md">
+        <!-- 題號與分類 -->
+        <div class="flex justify-between items-center border-b pb-3 mb-4">
+            <span id="question-meta" class="text-xs bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full font-semibold">分類載入中...</span>
+            <span id="question-progress" class="text-sm text-gray-500 font-medium">第 1 / 5 題</span>
+        </div>
+
+        <!-- 題目敘述 -->
+        <h2 id="question-text" class="text-lg font-bold text-gray-800 mb-6 leading-relaxed">
+            題目載入中...
+        </h2>
+
+        <!-- 選項列表 -->
+        <div id="options-container" class="space-y-3 mb-8">
+            <!-- 動態生成選項 -->
+        </div>
+
+        <!-- 底部控制按鈕 -->
+        <div class="flex justify-between items-center border-t pt-4">
+            <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition disabled:opacity-50" disabled>上一題</button>
+            <button id="next-btn" onclick="nextQuestion()" class="px-5 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">下一題</button>
+        </div>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="text-center py-4 text-xs text-gray-400">
+        iPAS AI 應用規劃師互動考試系統
+    </footer>
+
+    <!-- JavaScript 邏輯核心 -->
+    <script>
+let questions = [];
+let currentIndex = 0;
+let userAnswers = []; // 先宣告空陣列
+
+async function loadQuestions() {
+    try {
+        const response = await fetch('./questions.json');
+        questions = await response.json();
+        
+        // 【重要】題目載入完成後，才根據題目數量初始化作答陣列
+        userAnswers = new Array(questions.length).fill(null);
+        
+        renderQuestion();
+        startTimer();
+    } catch (error) {
+        console.error("無法載入題庫 JSON 檔案：", error);
+        alert("載入題庫失敗，請確認同資料夾下是否有放 questions.json 檔案！");
+    }
+}
+
+window.onload = loadQuestions;
+       
+        // 計時器設定：總共 15 分鐘（15 * 60 秒 = 900 秒）
+        let totalSeconds = 15 * 60;
+        let timerInterval = null;
+
+        // 啟動倒數計時器
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            
+            timerInterval = setInterval(() => {
+                if (totalSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    alert("⏰ 考試時間已到，系統將強制自動交卷！");
+                    submitExam();
+                    return;
+                }
+
+                totalSeconds--;
+                let minutes = Math.floor(totalSeconds / 60);
+                let seconds = totalSeconds % 60;
+
+                // 補零格式化 (例如 09:05)
+                let formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                timerElement.innerText = `剩餘時間：${formattedTime}`;
+            }, 1000);
+        }
+
+        // 初始化渲染第一題
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            
+            document.getElementById('question-meta').innerText = `${q.category} - ${q.categoryName} (${q.difficulty})`;
+            document.getElementById('question-progress').innerText = `第 ${currentIndex + 1} / ${questions.length} 題`;
+            document.getElementById('question-text').innerText = q.question;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, index) => {
+                const isChecked = userAnswers[currentIndex] === index ? 'checked' : '';
+                const bgClass = userAnswers[currentIndex] === index ? 'border-indigo-600 bg-indigo-50' : 'border-gray-200 hover:bg-gray-50';
+                
+                const html = `
+                    <label class="flex items-center p-3 border rounded-lg cursor-pointer transition ${bgClass}">
+                        <input type="radio" name="option" value="${index}" ${isChecked} onclick="selectAnswer(${index})" class="text-indigo-600 focus:ring-indigo-500 h-4 w-4">
+                        <span class="ml-3 text-gray-700 font-medium">${String.fromCharCode(65 + index)}. ${opt}</span>
+                    </label>
+                `;
+                optionsContainer.innerHTML += html;
+            });
+
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            const nextBtn = document.getElementById('next-btn');
+            if (currentIndex === questions.length - 1) {
+                nextBtn.innerText = "交卷結算";
+                nextBtn.onclick = submitExam;
+            } else {
+                nextBtn.innerText = "下一題";
+                nextBtn.onclick = nextQuestion;
+            }
+        }
+
+        function selectAnswer(index) {
+            userAnswers[currentIndex] = index;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+// 交卷結算、Canvas 雷達圖分析與錯題詳解檢視
+function submitExam() {
+    // 1. 停止計時器
+    clearInterval(timerInterval);
+
+    // 2. 計算總分與各能力指標得分，並記錄詳細答題結果
+    let score = 0;
+    let categoryStats = {}; 
+    let detailedResults = []; // 用來儲存每一題的作答詳情
+
+    userAnswers.forEach((ans, idx) => {
+        const q = questions[idx];
+        
+        if (!categoryStats[q.categoryName]) {
+            categoryStats[q.categoryName] = { correct: 0, total: 0 };
+        }
+        categoryStats[q.categoryName].total += 1;
+
+        const isCorrect = (ans === q.answer);
+        if (isCorrect) {
+            score += Math.round(100 / questions.length);
+            categoryStats[q.categoryName].correct += 1;
+        }
+
+        // 收集每題的詳細資訊
+        detailedResults.push({
+            questionNum: idx + 1,
+            questionText: q.question,
+            options: q.options,
+            userAns: ans,
+            correctAns: q.answer,
+            isCorrect: isCorrect,
+            explanation: q.explanation,
+            categoryName: q.categoryName
+        });
+    });
+
+    // 準備雷達圖需要的標籤與數據
+    const labels = Object.keys(categoryStats);
+    const dataValues = labels.map(cat => {
+        let stat = categoryStats[cat];
+        return Math.round((stat.correct / stat.total) * 100);
+    });
+
+    // 3. 組合「錯題與詳解」的 HTML 列表
+    let reviewHtml = detailedResults.map(item => {
+        let userText = item.userAns !== null ? `${String.fromCharCode(65 + item.userAns)}. ${item.options[item.userAns]}` : "未作答";
+        let correctText = `${String.fromCharCode(65 + item.correctAns)}. ${item.options[item.correctAns]}`;
+        let statusBadge = item.isCorrect 
+            ? `<span class="bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded font-bold">答對</span>` 
+            : `<span class="bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded font-bold">答錯</span>`;
+        let borderClass = item.isCorrect ? "border-green-200 bg-green-50/30" : "border-red-200 bg-red-50/30";
+
+        return `
+            <div class="border ${borderClass} rounded-lg p-4 text-left space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-semibold text-gray-500">第 ${item.questionNum} 題 [${item.categoryName}]</span>
+                    ${statusBadge}
+                </div>
+                <p class="font-bold text-gray-800 text-sm">${item.questionText}</p>
+                <div class="text-xs space-y-1 text-gray-600">
+                    <p>您的選擇：<span class="${item.isCorrect ? 'text-green-600 font-bold' : 'text-red-600 font-bold'}">${userText}</span></p>
+                    ${!item.isCorrect ? `<p>正確答案：<span class="text-green-600 font-bold">${correctText}</span></p>` : ''}
+                </div>
+                <div class="mt-2 bg-white p-2.5 rounded border border-gray-100 text-xs text-gray-700">
+                    <span class="font-bold text-indigo-600">💡 講師詳解：</span>${item.explanation}
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    // 4. 渲染完整的結算畫面（包含總分、雷達圖與詳解清單）
+    document.querySelector('main').innerHTML = `
+        <div class="text-center py-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">🎉 測驗已完成！</h2>
+            <p class="text-lg text-gray-600 mb-4">您的最終得分：<span class="text-indigo-600 font-extrabold text-3xl">${score}</span> 分</p>
+            
+            <!-- Canvas 雷達圖容器 -->
+            <div class="max-w-md mx-auto bg-white p-4 rounded-lg shadow mb-8">
+                <canvas id="radarChart"></canvas>
+            </div>
+
+            <!-- 詳解清單區塊 -->
+            <div class="text-left mb-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">📋 考卷詳解與檢討</h3>
+                <div class="space-y-4">
+                    ${reviewHtml}
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition shadow">重新測驗</button>
+        </div>
+    `;
+
+    // 5. 使用 Chart.js 繪製雷達圖
+    setTimeout(() => {
+        const ctx = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: '能力指標掌握度 (%)',
+                    data: dataValues,
+                    backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                    borderColor: 'rgb(79, 70, 229)',
+                    pointBackgroundColor: 'rgb(79, 70, 229)',
+                    pointBorderColor: '#fff',
+                }]
+            },
+            options: {
+                scales: {
+                    r: {
+                        angleLines: { display: true },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+    }, 100);
+}
