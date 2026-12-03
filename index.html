@@ -6,7 +6,7 @@
     
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iPAS AI 應用規劃師模擬測驗系統</title>
+    <title>iPAS AI 應用規劃師中級模擬測驗系統</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -15,14 +15,14 @@
     <!-- 頂部導航欄 -->
     <header class="bg-indigo-600 text-white py-4 shadow-md">
         <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
-            <h1 class="text-xl font-bold">iPAS AI 應用規劃師模擬測驗</h1>
+            <h1 class="text-xl font-bold">iPAS AI 應用規劃師中級模擬測驗</h1>
             <div class="flex items-center space-x-3">
                 <!-- 自訂題庫匯入按鈕 -->
                 <label class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs px-3 py-1.5 rounded cursor-pointer transition shadow">
                     📁 匯入自訂題庫
                     <input type="file" id="import-file" accept=".json" onchange="importQuestions(event)" class="hidden">
                 </label>
-                <div id="timer" class="bg-red-600 px-3 py-1 rounded text-sm font-mono font-bold animate-pulse">剩餘時間：15:00</div>
+                <div id="timer" class="bg-red-600 px-3 py-1 rounded text-sm font-mono font-bold animate-pulse">剩餘時間：60:00</div>
             </div>
         </div>
     </header>
@@ -32,7 +32,7 @@
         <!-- 題號與分類 -->
         <div class="flex justify-between items-center border-b pb-3 mb-4">
             <span id="question-meta" class="text-xs bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full font-semibold">分類載入中...</span>
-            <span id="question-progress" class="text-sm text-gray-500 font-medium">第 1 / 5 題</span>
+            <span id="question-progress" class="text-sm text-gray-500 font-medium">第 1 / 50 題</span>
         </div>
 
         <!-- 題目敘述 -->
@@ -61,93 +61,769 @@
     <script>
         let currentIndex = 0;
 
-        // 預設內嵌題庫陣列
+        // 內嵌題庫陣列（共 50 題：L21 人工智慧技術應用規劃）
         let questions = [
           {
             "id": 1,
-            "category": "L11102",
-            "categoryName": "AI 治理概念",
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
             "difficulty": "進階",
-            "question": "歐盟在《人工智慧法案》（EU AI Act）中採取了基於風險的監管架構。若某家企業擬開發一套用於「評估公民社會信用分數（Social Scoring）」的 AI 系統，根據該法案，這類系統主要被歸類為哪一個風險等級？",
+            "question": "某跨國電商平台擬開發智慧客服系統，需精準理解消費者文字中的意圖，並動態處理同詞異義（例如「蘋果」是指水果還是手機品牌）。下列何種技術最適合用來生成此系統所需的動態語境型詞向量（Contextualized Word Embeddings）？",
             "options": [
-              "不可接受的風險（Unacceptable Risk，原則上禁止使用）",
-              "高風險（High Risk，須通過嚴格的合格評定）",
-              "有限風險（Limited Risk，僅須滿足基本透明度告知義務）",
-              "最小風險（Minimal Risk，無需額外法律限制）"
+              "Word2Vec",
+              "GloVe",
+              "BERT",
+              "TF-IDF"
             ],
-            "answer": 0,
-            "explanation": "歐盟將社會信用評分（Social Scoring）列為 Unacceptable Risk（不可接受的風險），因其對基本人權與社會秩序構成嚴重威脅，原則上禁止在歐盟境內使用。"
+            "answer": 2,
+            "explanation": "BERT採用雙向Transformer編碼器架構，能根據上下文動態生成詞向量，有效解決多义詞與語境理解問題；而Word2Vec與GloVe生成的均為靜態詞向量。"
           },
           {
             "id": 2,
-            "category": "L11201",
-            "categoryName": "資料基本概念與來源",
-            "difficulty": "基礎",
-            "question": "在大數據與資料科學中，通常會將資料區分為結構化資料（Structured Data）與非結構化資料（Unstructured Data）。下列哪一項最常被歸類為「非結構化資料」？",
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在進行中文自然語言處理（NLP）前處理時，若希望能將包含動詞變化或複數型態的英文單字還原為字典中的標準原型（如將 running 還原為 run），同時保有語法與語意正確性，應採用下列何種技術？",
             "options": [
-              "關聯式資料庫（SQL）中的客戶訂單明細表",
-              "醫院儲存的病人血壓與心跳數值記錄",
-              "社群媒體上使用者上傳的高畫質影片與音訊檔案",
-              "企業內部 ERP 系統中的庫存數量統計表"
+              "Stemming (詞幹提取)",
+              "Lemmatization (詞形還原)",
+              "Stopword Removal (停用詞移除)",
+              "One-hot Encoding (獨熱編碼)"
             ],
-            "answer": 2,
-            "explanation": "非結構化資料（如影片、音訊、圖片、自由格式文字）沒有預定義的資料模型或固定欄位，難以直接用傳統的二維表格（如 SQL 表格）進行處理。"
+            "answer": 1,
+            "explanation": "Lemmatization仰賴語法規則與字典，能將單字還原為正確的字典原型（如 running -> run），語意保留較佳；Stemming僅依據規則裁切字尾（如 happiness 可能被切成 happi）。"
           },
           {
             "id": 3,
-            "category": "L11202",
-            "categoryName": "資料整理與分析流程",
-            "difficulty": "基礎",
-            "question": "在進行機器學習模型訓練前，常需要對數值型特徵進行「特徵縮放（Feature Scaling）」或「標準化（Standardization）」。請問這樣做最主要的目的是什麼？",
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "某金融機構希望分析客戶留言的資訊價值，欲計算特定關鍵詞於單一文件中的頻率以及在整個企業語料庫中的稀有程度，以排除高頻常見詞並突出核心關鍵字。請問此統計方法為何？",
             "options": [
-              "增加資料的總筆數，解決資料量不足的問題",
-              "消除不同特徵之間因單位或數值範圍懸殊造成的偏差，加速模型收斂",
-              "自動將資料中的離群值（Outliers）全部刪除",
-              "將非結構化資料強制轉換為圖像格式"
+              "TF-IDF",
+              "N-grams",
+              "Bag of Words",
+              "PCA"
             ],
-            "answer": 1,
-            "explanation": "特徵標準化（如將資料轉換為均值為 0、變異數為 1）可以避免數值範圍大的特徵（如年薪）在梯度下降等最佳化演算法中主導模型，進而加速模型收斂並提升效能。"
+            "answer": 0,
+            "explanation": "TF-IDF（詞頻-逆向文件頻率）結合了詞彙在單一文件中的出現頻率（TF）與在整體語料庫中的罕見程度（IDF），能有效評估詞彙的資訊價值並降低高頻常見詞的影響。"
           },
           {
             "id": 4,
-            "category": "L11203",
-            "categoryName": "資料隱私與安全",
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
             "difficulty": "進階",
-            "question": "為了在保護個人隱私的前提下進行大數據分析或跨機構資料合作，近年興起「聯邦學習（Federated Learning）」技術。下列關於聯邦學習的敘述，何者正確？",
+            "question": "針對醫療文獻檢索系統，若欲從大量非結構化病歷文本中自動標註出「人名、醫院名稱、疾病名稱、藥物名稱」等專有名詞，主要應應用NLP中的哪一項關鍵任務？",
             "options": [
-              "必須將所有參與單位的原始資料集中上傳至雲端伺服器才能訓練模型",
-              "資料在傳輸過程中不需要任何加密保護",
-              "「資料不出本地，模型參數在多方之間交換」，藉此達到資料隱私保護",
-              "僅適用於傳統的單機線性迴歸模型，無法應用於深度學習"
+              "情感分析 (Sentiment Analysis)",
+              "自動摘要 (Text Summarization)",
+              "機器翻譯 (Machine Translation)",
+              "命名實體辨識 (Named Entity Recognition, NER)"
             ],
-            "answer": 2,
-            "explanation": "聯邦學習的核心精神是「資料不出門，模型跑動」，各參與方在本地使用自有資料訓練模型，僅將更新後的模型參數（權重）上傳並進行聚合，能有效符合資料隱私法規（如 GDPR）。"
+            "answer": 3,
+            "explanation": "命名實體辨識（NER）主要用於識別文本中的專有名詞與特定類型實體，如人名、地名、組織名稱、醫療藥物與疾病等。"
           },
           {
             "id": 5,
-            "category": "L11301",
-            "categoryName": "機器學習基本原理",
-            "difficulty": "基礎",
-            "question": "在機器學習訓練過程中，如果模型在「訓練資料集（Training Set）」上表現極佳、準確率高達 99%，但在「測試資料集（Test Set）」或驗證集上表現卻很差。這種現象 in 機器學習中稱為什麼？",
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "Transformer架構之所以能在自然語言處理領域全面超越傳統的遞迴神經網路（RNN與LSTM），最關鍵的技術創新為何？",
             "options": [
-              "欠擬合（Underfitting）",
-              "過擬合（Overfitting）",
-              "梯度消失（Vanishing Gradient）",
-              "維度災難（Curse of Dimensionality）"
+              "採用單向門控循環機制",
+              "引入自注意力機制（Self-Attention）與全平行化運算設計",
+              "使用隨機森林進行特徵提取",
+              "僅依賴卷積核（Convolutional Kernels）處理序列"
             ],
             "answer": 1,
-            "explanation": "過擬合（Overfitting）指模型過度學習了訓練資料中的雜訊與細節，導致失去對未見過的新資料的泛化能力（Generalization）。"
+            "explanation": "Transformer摒棄了RNN的遞迴時間序列結構，改用自注意力機制（Self-Attention）直接計算全局上下文，並支援全平行化矩陣運算，大幅提升訓練速度與長距離依賴建模能力。"
+          },
+          {
+            "id": 6,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "大型語言模型（LLM）在生成文字時，偶爾會以極為自信的語氣產出與事實不符、完全虛構或誤導性的內容。在AI技術術語中，這種現象稱為：",
+            "options": [
+              "模型過擬合 (Overfitting)",
+              "概念漂移 (Concept Drift)",
+              "模型幻覺 (Model Hallucination)",
+              "梯度消失 (Vanishing Gradient)"
+            ],
+            "answer": 2,
+            "explanation": "模型幻覺（Model Hallucination）指生成式模型產出語法通順但內容虛構、不符事實或誤導性資訊的現象。"
+          },
+          {
+            "id": 7,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "某企業欲導入ChatGPT協助分類客戶來信，但完全沒有任何標註好的歷史訓練資料。團隊直接在提示詞（Prompt）中給定分類選項與指令讓模型進行判斷。這種應用模式屬於下列何者？",
+            "options": [
+              "零樣本學習 (Zero-shot Learning)",
+              "少樣本學習 (Few-shot Learning)",
+              "微調 (Fine-tuning)",
+              "強化學習 (Reinforcement Learning)"
+            ],
+            "answer": 0,
+            "explanation": "在沒有提供任何任務示例文本的情況下，僅依靠提示指令讓預訓練模型直接進行推理與分類，屬於零樣本學習（Zero-shot Learning）。"
+          },
+          {
+            "id": 8,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在資源有限的邊緣設備上部署大型語言模型時，若希望在不修改原始模型整體參數結構的前提下，僅透過添加輕量級低秩矩陣來高效完成特定領域微調，應採用下列何種技術？",
+            "options": [
+              "RAG (檢索增強生成)",
+              "WEAT (詞嵌入關聯測試)",
+              "LoRA (低秩自適應)",
+              "SVM (支持向量機)"
+            ],
+            "answer": 2,
+            "explanation": "LoRA（Low-Rank Adaptation）透過在原始凍結的模型權重旁加入低秩矩陣進行微調，能顯著減少需訓練的參數量與顯存需求，極適合資源受限環境。"
+          },
+          {
+            "id": 9,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "企業為了讓生成式對話機器人能夠準確回答內部最新、未公開的知識庫文獻，並降低模型產出錯誤資訊的風險，最常結合下列何種「外部知識檢索+語言生成」的架構？",
+            "options": [
+              "GAN (生成對抗網路)",
+              "RAG (檢索增強生成)",
+              "CNN (卷積神經網路)",
+              "RNN (遞迴神經網路)"
+            ],
+            "answer": 1,
+            "explanation": "RAG（Retrieval-Augmented Generation，檢索增強生成）結合了外部知識庫的即時檢索與語言模型的生成能力，能有效確保輸出結果符合最新實體資料並降低幻覺風險。"
+          },
+          {
+            "id": 10,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "FastText相較於傳統Word2Vec模型，最大的技術優勢在於將單詞視為子詞（subwords / character n-grams）的集合，這項特性主要解決了自然語言處理中的什麼痛點？",
+            "options": [
+              "無法進行平行化運算",
+              "梯度爆炸問題",
+              "訓練樣本過多導致記憶體不足",
+              "未登錄詞（OOV, Out-of-Vocabulary）與低頻詞處理問題"
+            ],
+            "answer": 3,
+            "explanation": "FastText將單詞拆解為子詞（subwords），即使遇到訓練語料中未曾出現的新詞（OOV），也能透過組合子詞向量來推算該新詞的語意向量。"
+          },
+          {
+            "id": 11,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "自動駕駛系統在即時感知周圍環境時，需要將影像中的每一個像素標註為「道路、車輛、行人」等類別，並且必須能清楚區分「第一輛車」與「第二輛車」的各自實體邊界。這屬於下列何種電腦視覺任務？",
+            "options": [
+              "影像分類 (Image Classification)",
+              "目標偵測 (Object Detection)",
+              "語意分割 (Semantic Segmentation)",
+              "實體分割 (Instance Segmentation)"
+            ],
+            "answer": 3,
+            "explanation": "實體分割（Instance Segmentation）結合了語意分割（像素級分類）與物件偵測（實體區分）的功能，不僅標註像素類別，還能明確區分同類別中的不同個體。"
+          },
+          {
+            "id": 12,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "卷積神經網路（CNN）在電腦視覺特徵提取上展現出巨大成功，下列關於CNN核心組件功能的描述，何者「不正確」？",
+            "options": [
+              "卷積層（Convolutional Layer）透過卷積核提取區域特徵",
+              "池化層（Pooling Layer）主要用於降維並增強特徵平移不變性",
+              "全連接層（Fully Connected Layer）主要負責消除影像雜訊",
+              "激活函數（如ReLU）為網路引入非線性表達能力"
+            ],
+            "answer": 2,
+            "explanation": "全連接層（Fully Connected Layer）的作用是將前層提取到的特徵進行整合與映射，用以輸出最終的分類結果或數值，而非消除雜訊；消除雜訊多在中前期的平滑濾波或卷積特徵提取階段處理。"
+          },
+          {
+            "id": 13,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在衡量目標偵測或影像分割模型的預測精準度時，經常用來計算「模型預測區域與真實標註區域（Ground Truth）重疊程度」的指標為何？",
+            "options": [
+              "BLEU",
+              "IoU (Intersection over Union)",
+              "MOS",
+              "WER"
+            ],
+            "answer": 1,
+            "explanation": "IoU（交併比）是計算預測區域與真實區域的交集面積除以聯集面積，廣泛應用於物件偵測邊界框與影像分割遮罩的精準度衡量。"
+          },
+          {
+            "id": 14,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "某製造業工廠欲引進電腦視覺進行產線產品表面瑕疵檢測，要求系統處理速度達到毫秒級即時預算。下列哪一種物件偵測模型架構以單階段迴歸（Single-stage）著稱且極適合即時應用？",
+            "options": [
+              "YOLO (You Only Look Once)",
+              "Faster R-CNN",
+              "Mask R-CNN",
+              "U-Net"
+            ],
+            "answer": 0,
+            "explanation": "YOLO將物件偵測視為單一迴歸問題，能同時預測邊界框與類別，推論速度極快，非常適合即時（Real-time）應用情境。"
+          },
+          {
+            "id": 15,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "醫療影像分析（如CT或MRI腫瘤區域分割）常面臨樣本數較少且邊界需極精準還原的問題，下列哪一個具備對稱編碼器-解碼器（Encoder-Decoder）與跳躍連接（Skip Connections）架構的模型最常用於此領域？",
+            "options": [
+              "AlexNet",
+              "ResNet",
+              "U-Net",
+              "LeNet"
+            ],
+            "answer": 2,
+            "explanation": "U-Net具備對稱的編碼器與解碼器結構，並透過跳躍連接（Skip Connections）將高解析度特徵還原至解碼層，極適合醫療影像精密分割。"
+          },
+          {
+            "id": 16,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "ResNet（殘差網路）之所以能夠突破傳統深層神經網路訓練時的瓶頸，並順利訓練超過100層的網路，主要歸功於引進了何種結構設計？",
+            "options": [
+              "自注意力機制 (Self-Attention)",
+              "殘差連接 (Residual Connection / Skip Connection)",
+              "雙向LSTM",
+              "對抗訓練機制"
+            ],
+            "answer": 1,
+            "explanation": "ResNet引進了殘差連接（Residual Connection），允許訊號跨層直接傳遞，有效解決了超深層神經網路訓練過程中的梯度消失（Gradient Vanishing）問題。"
+          },
+          {
+            "id": 17,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "Meta 推出的 SAM (Segment Anything Model) 在電腦視覺領域引起廣泛討論，其最主要的技術特色與突破為何？",
+            "options": [
+              "具備強大的普適性與零樣本（Zero-shot）影像分割能力",
+              "專門用於產生高畫質AI藝術畫作",
+              "僅能處理手寫數字辨識",
+              "不需要任何影像資料即可自動生成3D模型"
+            ],
+            "answer": 0,
+            "explanation": "SAM（Segment Anything Model）具備高度泛化與零樣本分割能力，使用者可透過提示（如點、框、文字）直接對未曾見過的圖像進行精準分割。"
+          },
+          {
+            "id": 18,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "Vision Transformer (ViT) 擺脫了傳統CNN的卷積限制，將影像切割成固定大小的圖塊（Patches）後輸入模型。ViT主要是借用自然語言處理中的何種架構來處理圖像？",
+            "options": [
+              "RNN",
+              "SVM",
+              "Decision Tree",
+              "Transformer"
+            ],
+            "answer": 3,
+            "explanation": "ViT（Vision Transformer）將圖像打碎為Patches並視為類似NLP中的Token，直接應用Transformer的Self-Attention機制進行全局特徵建模。"
+          },
+          {
+            "id": 19,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在影像前處理與資料擴增（Data Augmentation）中，針對訓練資料不足的情況，下列何者「不是」常見的影像擴增手段？",
+            "options": [
+              "鏡像翻轉與隨機裁剪",
+              "色彩偏移與旋轉",
+              "直接刪除所有邊緣像素",
+              "對比度調整與高斯模糊"
+            ],
+            "answer": 2,
+            "explanation": "直接刪除邊緣像素會破壞圖像結構與語意資訊；而翻轉、裁剪、旋轉、色彩調整與模糊等均為標準資料擴增手法，用以提升模型泛化能力。"
+          },
+          {
+            "id": 20,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "智慧零售商店為了優化店面佈局，利用攝影機影像分析顧客在各區域的移動軌跡與停留時間，並在地圖上繪製出冷熱視覺分佈，此分析技術產出的視覺圖表稱為：",
+            "options": [
+              "混淆矩陣 (Confusion Matrix)",
+              "熱點圖 (Heatmap)",
+              "散佈圖 (Scatter Plot)",
+              "甘特圖 (Gantt Chart)"
+            ],
+            "answer": 1,
+            "explanation": "熱點圖（Heatmap）能以顏色深淺直觀展現顧客在實體空間中的停留密度與移動軌跡，常用於零售店面佈局優化。"
+          },
+          {
+            "id": 21,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "2025年CES展與AI技術演進趨勢指出，AI已從「感知AI」發展至「生成式AI」，並邁向具備自主推理、任務規劃與工具調用能力的下一階段。此下一階段AI稱為：",
+            "options": [
+              "鑑別式 AI (Discriminative AI)",
+              "規則式 AI (Rule-based AI)",
+              "代理式 AI (Agentic AI)",
+              "狹義 AI (Narrow AI)"
+            ],
+            "answer": 2,
+            "explanation": "代理式AI（Agentic AI）具備自主推理、目標分解、長流程規劃與外部工具調用能力，能自主執行並完成複雜任務。"
+          },
+          {
+            "id": 22,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "生成對抗網路（GAN）由 Ian Goodfellow 等人提出，其訓練過程包含兩個互相對抗的神經網路。這兩個網路分別為何？",
+            "options": [
+              "產生器 (Generator) 與 鑑別器 (Discriminator)",
+              "編碼器 (Encoder) 與 解碼器 (Decoder)",
+              "分類器 (Classifier) 與 迴歸器 (Regressor)",
+              "特徵器 (Extractor) 與 評估器 (Evaluator)"
+            ],
+            "answer": 0,
+            "explanation": "GAN的核心由產生器（Generator，負責生成逼真數據）與鑑別器（Discriminator，負責判斷數據真偽）組成，兩者透過零和博弈進行對抗訓練。"
+          },
+          {
+            "id": 23,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "近年在文本到圖像生成（Text-to-Image）領域（如 Stable Diffusion、Midjourney）大放異彩，透過「逐步加入噪聲再進行反向去噪（Denoising）」來生成高品質影像的模型為何？",
+            "options": [
+              "VAE (變分自編碼器)",
+              "CNN",
+              "RNN",
+              "Diffusion Models (擴散模型)"
+            ],
+            "answer": 3,
+            "explanation": "擴散模型（Diffusion Models）透過正向加噪與反向去噪的過程學習資料分布，能夠生成極高細節與寫實度的圖像，成為現代影像生成的主流。"
+          },
+          {
+            "id": 24,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "OpenAI發表的 CLIP (Contrastive Language-Image Pre-training) 模型，是多模態AI的重要基石。CLIP主要是透過何種學習機制來實現圖像與文字的語意對齊？",
+            "options": [
+              "監督式分類學習",
+              "對比學習 (Contrastive Learning)",
+              "強化式學習",
+              "無監督K-means分群"
+            ],
+            "answer": 1,
+            "explanation": "CLIP採用對比學習（Contrastive Learning），將數億對圖文配對映射至同一向量空間，使語意相符的圖文向量距離拉近、不相符者拉遠。"
+          },
+          {
+            "id": 25,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在評估文字轉語音（TTS, Text-to-Speech）系統生成的語音是否自然、接近真人發音時，產業上最常用的主觀人工評估指標為何？",
+            "options": [
+              "BLEU 分數",
+              "ROUGE 分數",
+              "MOS (Mean Opinion Score)",
+              "IoU (交併比)"
+            ],
+            "answer": 2,
+            "explanation": "MOS（平均意見分數）是語音合成領域衡量語音自然度與品質最常用的主觀打分指標（通常為1-5分）。"
+          },
+          {
+            "id": 26,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "多模態AI（Multimodal AI）相較於傳統單模態AI，其最核心的技術優勢為何？",
+            "options": [
+              "硬體顯示卡消耗量一定較少",
+              "能同時整合與對齊不同感知源（如文字、影像、語音、感測器）的資料進行綜合判斷",
+              "完全不需要任何標註資料即可訓練",
+              "只能處理純文字與表格數據"
+            ],
+            "answer": 1,
+            "explanation": "多模態AI的優勢在於跨模態訊息的理解與融合，能同時處理文字、圖像、語音及感測訊號，提供更貼近真實世界的多感官感知能力。"
+          },
+          {
+            "id": 27,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在評估自動文本摘要（Text Summarization）品質時，用來衡量生成摘要與標準參考摘要之間「召回率（Recall）與重疊度」的常用指標為何？",
+            "options": [
+              "ROUGE",
+              "BLEU",
+              "MOS",
+              "Accuracy"
+            ],
+            "answer": 0,
+            "explanation": "ROUGE（Recall-Oriented Understudy for Gisting Evaluation）專門用於評估自動摘要，強調生成內容對參考摘要資訊的覆蓋率與召回率。"
+          },
+          {
+            "id": 28,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "某設計公司導入 Stable Diffusion WebUI 進行商業插畫創作，為了針對特定畫風進行輕量級客製化微調，團隊最常搭配下列哪一種微調技術？",
+            "options": [
+              "WEAT",
+              "PCA",
+              "LoRA",
+              "ResNet"
+            ],
+            "answer": 2,
+            "explanation": "LoRA（Low-Rank Adaptation）常用於 Stable Diffusion 等擴散模型的輕量化微調，能以極小的計算資源快速讓模型掌握特定的畫風或角色特徵。"
+          },
+          {
+            "id": 29,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在自動駕駛系統中，將攝影機影像、LiDAR光達點雲與毫米波雷達等多種異質感測數據進行融合，以提升複雜環境下的障礙物辨識準確度，這種技術稱為：",
+            "options": [
+              "自然語言理解 (NLU)",
+              "光學字符識別 (OCR)",
+              "文字轉語音 (TTS)",
+              "感測融合 (Sensor Fusion)"
+            ],
+            "answer": 3,
+            "explanation": "感測融合（Sensor Fusion）指結合來自不同感測器（如相機、雷達、光達）的異質數據，進行時間與空間對齊後提供更精準穩定的環境感知。"
+          },
+          {
+            "id": 30,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "某企業欲將生成的AI語音用於Podcast節目製作，希望模型能根據文本情境自動調整語氣與喜怒哀樂等情緒。下列何者為近年結合變分自編碼與GAN的端到端高品質語音生成模型？",
+            "options": [
+              "BERT",
+              "VITS",
+              "ResNet",
+              "YOLO"
+            ],
+            "answer": 1,
+            "explanation": "VITS（Variational Inference Text-to-Speech）結合了變分自編碼器（VAE）與生成對抗網路（GAN），能端到端生成高度自然且富含情感細節的語音波形。"
+          },
+          {
+            "id": 31,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "企業在準備導入AI系統前進行財務可行性評估，若欲計算「未來各期現金流量折現總和減去初期投資成本」以衡量專案是否能創造淨價值，應使用下列哪一項財務指標？",
+            "options": [
+              "淨現值 (NPV, Net Present Value)",
+              "投資報酬率 (ROI)",
+              "回收期 (Payback Period)",
+              "毛利率 (Gross Margin)"
+            ],
+            "answer": 0,
+            "explanation": "淨現值（NPV）計算未來預期現金流量折現後的總和減去初期投入成本，NPV大於0代表專案能創造超額價值。"
+          },
+          {
+            "id": 32,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在AI導入評估階段，企業若希望在最小風險與有限預算下，針對特定高價值業務情境進行小範圍測試，以驗證技術可行性與商業價值，此階段稱為：",
+            "options": [
+              "全面部署 (Full Deployment)",
+              "系統整合 (System Integration)",
+              "概念驗證 (POC, Proof of Concept)",
+              "模型再訓練 (Re-training)"
+            ],
+            "answer": 2,
+            "explanation": "概念驗證（POC）是在小範圍、風險可控的環境下進行實驗測試，用以驗證AI技術可行性與預期效益，作為全面投入前的決策依據。"
+          },
+          {
+            "id": 33,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "某零售企業擬規劃AI導入時程與工作拆解，專案負責人採用由上而下（Top-down）的方式將「資料準備」進一步細分拆解為資料源盤點、資料清理、欄位標準化與標註等子任務。此專案管理工具稱為：",
+            "options": [
+              "風險矩陣 (Risk Matrix)",
+              "工作分解結構 (WBS)",
+              "混淆矩陣 (Confusion Matrix)",
+              "控制圖 (Control Chart)"
+            ],
+            "answer": 1,
+            "explanation": "工作分解結構（WBS, Work Breakdown Structure）將複雜的專案任務層層拆解為可管理、可指派的子任務單元。"
+          },
+          {
+            "id": 34,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在敏捷開發（Agile Scrum）框架中，AI團隊通常以固定1至4週為一週期進行快速迭代、模型訓練與成果展示。此固定開發節奏稱為：",
+            "options": [
+              "Milestone (里程碑)",
+              "Backlog (待辦清單)",
+              "Kanban (看板)",
+              "Sprint (短衝)"
+            ],
+            "answer": 3,
+            "explanation": "Sprint（短衝）是Scrum敏捷開發的核心節奏，團隊在固定的時間區間（通常1-4週）內完成特定的開發與驗證目標。"
+          },
+          {
+            "id": 35,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "企業選擇AI導入模式時，若考量企業內部缺乏資料科學家與開發團隊，但希望在極短時間內完成自動化客服原型建置，最適宜的初期策略為何？",
+            "options": [
+              "選用現有商業服務 (Low-code / No-code / SaaS 平台)",
+              "完全由內部團隊從零自研模型",
+              "等待政府補助後再做打算",
+              "直接放棄導入計畫"
+            ],
+            "answer": 0,
+            "explanation": "低程式碼/無程式碼（Low-code/No-code）或SaaS商業平台能大幅降低技術門檻與開發時間，適合缺乏內部開發人力但需快速落地驗證的企業。"
+          },
+          {
+            "id": 36,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在AI專案團隊角色配置中，主要負責設計整體系統架構、伺服器配置、資料流設計以及將AI模型API與既有ERP/CRM系統串接的角色為何？",
+            "options": [
+              "UI/UX 設計師",
+              "資料標註員",
+              "系統架構師 (System Architect)",
+              "業務顧問 (Business Consultant)"
+            ],
+            "answer": 2,
+            "explanation": "系統架構師（System Architect）負責規劃整體技術架構、伺服器環境、API介面介接與系統整合方案。"
+          },
+          {
+            "id": 37,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "專案管理工具中，若團隊希望以直觀的「待辦中、進行中、完成」卡片看板（Kanban）形式視覺化追蹤工作進度，下列何者為極具代表性的輕量級工具？",
+            "options": [
+              "TensorFlow",
+              "Trello",
+              "PyTorch",
+              "OpenCV"
+            ],
+            "answer": 1,
+            "explanation": "Trello是典型的輕量級看板（Kanban）任務管理工具，適合視覺化追蹤專案卡片進度。"
+          },
+          {
+            "id": 38,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "企業在評估內部「數位與資料成熟度」時，若發現現行作業流程仍大量停留在紙本或手動填表階段，導入AI前最優先的改善工作為何？",
+            "options": [
+              "直接採購最高階的GPU伺服器",
+              "聘請大量AI演算法科學家",
+              "盲目開發深度學習模型",
+              "推動基礎數位化與建立資料倉儲/治理機制"
+            ],
+            "answer": 3,
+            "explanation": "數位化與健全的資料治理是AI應用的基石，若缺乏數位化基礎，盲目引進AI演算法將因無資料可用而失敗。"
+          },
+          {
+            "id": 39,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在AI專案的敏捷開發過程中，負責維護產品待辦清單（Product Backlog）、定義業務需求優先順序，並確保開發成果符合商業價值的Scrum角色為何？",
+            "options": [
+              "Product Owner (產品負責人)",
+              "Scrum Master (敏捷教練)",
+              "Development Team (開發團隊)",
+              "Database Administrator (資料庫管理員)"
+            ],
+            "answer": 0,
+            "explanation": "Product Owner（PO）負責釐清商業需求、排定需求優先順序並維護 Product Backlog，確保專案創造最大價值。"
+          },
+          {
+            "id": 40,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "企業在進行AI導入成本評估時，下列何者屬於「初期一次性投入成本（CAPEX / Initial Cost）」？",
+            "options": [
+              "每月雲端API呼叫訂閱費",
+              "每年系統定期維護合約",
+              "內部資料清理與基礎架構初期建置費",
+              "每日電力消耗費用"
+            ],
+            "answer": 2,
+            "explanation": "基礎架構初期建置與初期資料清理屬於一次性的資本支出（CAPEX）；而API訂閱費、電費與定期維護費則屬於持續性的營運費用（OPEX）。"
+          },
+          {
+            "id": 41,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "歐盟於2018年實施的《通用資料保護規則》（GDPR）中，賦予資料主體有權要求企業刪除其個人資料，此項權利通常被稱為：",
+            "options": [
+              "資料可攜權 (Right to Data Portability)",
+              "刪除權/遺忘權 (Right to Erasure / Right to be Forgotten)",
+              "反對自動化決策權 (Right to Object to Automated Decision)",
+              "查閱權 (Right of Access)"
+            ],
+            "answer": 1,
+            "explanation": "GDPR第17條規定之刪除權又稱遺忘權（Right to be Forgotten），允許個人在特定條件下要求資料控管者刪除其個資。"
+          },
+          {
+            "id": 42,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "某HR部門導入AI履歷篩選系統，上線後發現系統傾向淘汰女性應徵者，經查是因為訓練資料來自過去十年以男性為主的歷史錄取紀錄。這種偏見來源屬於：",
+            "options": [
+              "模型過擬合 (Overfitting)",
+              "標籤編碼錯誤",
+              "系統硬體故障",
+              "歷史偏見 (Historical Bias)"
+            ],
+            "answer": 3,
+            "explanation": "歷史偏見（Historical Bias）源於訓練數據反映了過去社會或組織內部既有的偏見與不平等待遇，導致模型繼承並放大了該偏見。"
+          },
+          {
+            "id": 43,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在高風險領域（如金融風控審查、醫療診斷）導入AI時，主管機關與使用者要求必須能解釋模型做出該項決策的依據與推理過程。此技術領域稱為：",
+            "options": [
+              "可解釋AI (Explainable AI, XAI)",
+              "AutoML (自動化機器學習)",
+              "Data Augmentation (資料擴增)",
+              "Edge AI (邊緣運算AI)"
+            ],
+            "answer": 0,
+            "explanation": "可解釋AI（XAI）旨在打破深度學習的「黑箱」限制，提供可理解的推理邏輯與特徵貢獻度，以符合作業合規與社會信任需求。"
+          },
+          {
+            "id": 44,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "某跨國醫療集團欲利用AI處理美國患者的健康資訊與電子病歷，系統必須嚴格遵守美國哪一項關於個人健康資訊隱私與安全的專屬法規？",
+            "options": [
+              "PCI-DSS",
+              "GDPR",
+              "HIPAA",
+              "FinTech Sandbox"
+            ],
+            "answer": 2,
+            "explanation": "HIPAA（健康保險可攜性與責任法案）是美國規範醫療機構與合作廠商保護患者健康隱私（PHI）的專屬法規。"
+          },
+          {
+            "id": 45,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "企業在進行個人資料去識別化（De-identification）與匿名化（Anonymization）處理時，下列敘述何者「正確」？",
+            "options": [
+              "去識別化後的資料絕對無法再透過任何代碼還原",
+              "去識別化係透過代碼或遮罩替換敏感資訊，但潛在仍保有還原可能；匿名化則是徹底破壞連結且無法再識別個體",
+              "匿名化處理後就不受任何隱私法規限制且可隨意販售個資",
+              "去識別化與匿名化在法律定義上完全相同"
+            ],
+            "answer": 1,
+            "explanation": "去識別化（如代碼化）仍保留透過對照表還原的可能性；而真正的匿名化是徹底去連結，處理後資料已無法再關聯至特定自然人。"
+          },
+          {
+            "id": 46,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "為避免AI模型無意中學習到社會性別或種族偏見，研究人員常用下列哪一種工具來檢測詞嵌入（Word Embeddings）空間中是否存在隱含的社會偏見 association？",
+            "options": [
+              "IoU",
+              "BLEU",
+              "ROUGE",
+              "WEAT (Word Embedding Association Test)"
+            ],
+            "answer": 3,
+            "explanation": "WEAT（詞嵌入關聯測試）是常用於量化檢測詞向量空間中是否隱含性別、種族等社會偏見的評測工具。"
+          },
+          {
+            "id": 47,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在AI風險管理中，若評估某項生成式AI功能可能引發嚴重著作權侵權且無法控制風險，企業決定「完全暫緩或不執行該特定高風險功能」。此風險控管策略屬於：",
+            "options": [
+              "風險迴避 (Risk Avoidance)",
+              "風險轉移 (Risk Transfer)",
+              "風險緩解 (Risk Mitigation)",
+              "風險接受 (Risk Acceptance)"
+            ],
+            "answer": 0,
+            "explanation": "風險迴避（Risk Avoidance）指當風險發生機率或衝擊過高且無法有效控制時，選擇直接放棄或停止該項高風險活動。"
+          },
+          {
+            "id": 48,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "在金融支付領域，若AI系統涉及處理信用卡交易數據與持卡人敏感資料，系統建置必須符合下列哪一項國際支付卡產業資料安全標準？",
+            "options": [
+              "HIPAA",
+              "GDPR",
+              "PCI-DSS",
+              "ISO 9001"
+            ],
+            "answer": 2,
+            "explanation": "PCI-DSS（支付卡產業資料安全標準）是國際卡組織共同創立的安全標準，規範所有處理信用卡資料的系統與網路架構。"
+          },
+          {
+            "id": 49,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "MLOps（機器學習運維）架構中，當部署於線上環境的模型因外部環境改變導致輸入資料分布發生偏移（Data Drift）時，系統能自動採取的最佳風險控管行動為何？",
+            "options": [
+              "自動關閉所有伺服器電源",
+              "發出異常警報並自動觸發模型重新訓練與驗證流程",
+              "直接將資料庫中的舊資料全部刪除",
+              "自動提升伺服器CPU電壓"
+            ],
+            "answer": 1,
+            "explanation": "MLOps監控機制能在偵測到資料漂移（Data Drift）或效能下降時，自動發出告警並觸發 pipeline 重新收集資料訓練與部署新模型。"
+          },
+          {
+            "id": 50,
+            "category": "L21",
+            "categoryName": "人工智慧技術應用規劃",
+            "difficulty": "進階",
+            "question": "經濟部iPAS AI應用規劃師職能規範強調，企業導入AI時應建立內部倫理治理架構。下列哪一項組織性措施能提供獨立的第三方審查，確保AI專案符合倫理與社會規範？",
+            "options": [
+              "組建純工程師技術社群",
+              "僅由財務部門全權決定",
+              "成立外判客服中心",
+              "成立跨領域的AI倫理委員會 (Ethics Committee)"
+            ],
+            "answer": 3,
+            "explanation": "成立跨領域的AI倫理委員會（包含法律、技術、風險管理與倫理專家）能提供客觀的倫理審查，確保AI系統符合社會期待與法律規範。"
           }
         ];
 
         let userAnswers = [];
-        let totalSeconds = 15 * 60;
+        let totalSeconds = 60 * 60; // 50 題預設 60 分鐘
         let timerInterval = null;
 
         // 啟動倒數計時器
         function startTimer() {
-            clearInterval(timerInterval); // 確保每次啟動前先清空舊的
+            clearInterval(timerInterval);
             const timerElement = document.getElementById('timer');
+            timerElement.className = "bg-red-600 px-3 py-1 rounded text-sm font-mono font-bold animate-pulse";
             
             timerInterval = setInterval(() => {
                 if (totalSeconds <= 0) {
@@ -174,7 +850,7 @@
         function initExamData() {
             currentIndex = 0;
             userAnswers = new Array(questions.length).fill(null);
-            totalSeconds = 15 * 60;
+            totalSeconds = 60 * 60;
             renderQuestion();
             startTimer();
         }
@@ -202,7 +878,7 @@
             reader.readAsText(file);
         }
 
-        // 初始化渲染第一題
+        // 渲染當前題目
         function renderQuestion() {
             const q = questions[currentIndex];
             
@@ -258,13 +934,12 @@
 
         // 交卷結算、清除計時器、繪製雷達圖
         function submitExam() {
-            // 🛑 關鍵：強制立刻清除計時器，讓右上角時間停止閃爍！
             clearInterval(timerInterval);
             const timerEl = document.getElementById('timer');
             timerEl.innerText = "已交卷";
             timerEl.className = "bg-gray-500 px-3 py-1 rounded text-sm font-mono font-bold";
 
-            let score = 0;
+            let correctCount = 0;
             let categoryStats = {}; 
             let detailedResults = []; 
 
@@ -278,7 +953,7 @@
 
                 const isCorrect = (ans === q.answer);
                 if (isCorrect) {
-                    score += Math.round(100 / questions.length);
+                    correctCount += 1;
                     categoryStats[q.categoryName].correct += 1;
                 }
 
@@ -294,6 +969,7 @@
                 });
             });
 
+            const score = Math.round((correctCount / questions.length) * 100);
             const labels = Object.keys(categoryStats);
             const dataValues = labels.map(cat => {
                 let stat = categoryStats[cat];
@@ -329,7 +1005,8 @@
             document.querySelector('main').innerHTML = `
                 <div class="text-center py-6">
                     <h2 class="text-2xl font-bold text-gray-800 mb-2">🎉 測驗已完成！</h2>
-                    <p class="text-lg text-gray-600 mb-4">您的最終得分：<span class="text-indigo-600 font-extrabold text-3xl">${score}</span> 分</p>
+                    <p class="text-lg text-gray-600 mb-1">您的最終得分：<span class="text-indigo-600 font-extrabold text-3xl">${score}</span> 分</p>
+                    <p class="text-sm text-gray-500 mb-4">（答對 ${correctCount} / ${questions.length} 題）</p>
                     
                     <div class="max-w-md mx-auto bg-white p-4 rounded-lg shadow mb-8">
                         <canvas id="radarChart"></canvas>
